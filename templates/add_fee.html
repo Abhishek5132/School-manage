@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Fee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 20px; }
+        .container { background: white; padding: 30px; max-width: 500px; margin: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #28a745; color: white; padding: 12px; width: 100%; border: none; cursor: pointer; font-size: 16px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center;">💰 Add Fee</h2>
+        <p style="text-align: center;">Student: <b>{{ student.full_name }}</b> ({{ student.course }})</p>
+        <hr>
+
+        <form action="/add_fee/{{ student.id }}" method="POST">
+            <label>Amount (Rs):</label>
+            <input type="number" name="amount" placeholder="e.g. 5000" required>
+
+            <label>Description (Purpose):</label>
+            <select name="description">
+                <option value="Admission Fee">Admission Fee</option>
+                 <option value="1st semester fee">1st semester fee</option>
+                <option value="2nd semester fee">2nd semester fee</option>
+                <option value="3rd semester fee">3rd semester fee</option>
+               
+                 <option value="4th semester fee">4th semester fee</option>
+                <option value="5th semester fee">5th semester fee</option>
+                <option value="6th semester fee">6th semester fee</option>
+                
+                <option value="Tuition Fee">Tuition Fee</option>
+                <option value="Exam Fee">Exam Fee</option>
+                <option value="Late Fine">Late Fine</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">✅ Save Payment</button>
+        </form>
+        <br>
+        <center><a href="/show_students" style="text-decoration: none; color: #666;">Cancel</a></center>
+    </div>
+</body>
+</html>

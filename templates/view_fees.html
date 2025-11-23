@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fee History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; background: #f4f6f9; }
+        .receipt-box { background: white; max-width: 800px; margin: auto; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #6c757d; color: white; }
+        .total-row { font-size: 18px; font-weight: bold; background: #e9ecef; }
+        .btn-add { background: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; float: right; }
+    </style>
+</head>
+<body>
+
+    <div class="receipt-box">
+        <div style="overflow: hidden; margin-bottom: 20px;">
+            <h2 style="float: left; margin: 0;">📜 Fee History</h2>
+            <a href="/add_fee/{{ student.id }}" class="btn-add">+ Add New Payment</a>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px;">
+            <strong>Student Name:</strong> {{ student.full_name }} <br>
+            <strong>Roll Number:</strong> {{ student.roll_number }} <br>
+            <strong>Course:</strong> {{ student.course }}
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount (Rs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fee in fees %}
+                <tr>
+                    <td>{{ fee.date_paid.strftime('%Y-%m-%d') }}</td>
+                    <td>{{ fee.description }}</td>
+                    <td>₹ {{ fee.amount }}</td>
+                </tr>
+                {% endfor %}
+                
+                {% if not fees %}
+                <tr><td colspan="3" style="text-align: center; color: #999;">No fees paid yet.</td></tr>
+                {% endif %}
+
+                <tr class="total-row">
+                    <td colspan="2" style="text-align: right;">Total Paid:</td>
+                    <td style="color: green;">₹ {{ total }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <br>
+        <a href="/show_students" style="text-decoration: none; color: #007bff;">&larr; Back to Student List</a>
+    </div>
+
+</body>
+</html>
